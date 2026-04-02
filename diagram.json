@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "author": "Saviero Alim",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": -175.8,
+      "left": -85,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -147.6,
+      "left": 301.4,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -101.65,
+      "left": 172.8,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": -41.8,
+      "left": 201.6,
+      "attrs": { "color": "green", "xray": "1", "bounce": "0" }
+    },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": -164.5, "left": -153.8, "attrs": {} },
+    {
+      "type": "wokwi-text",
+      "id": "text1",
+      "top": -192,
+      "left": -172.8,
+      "attrs": { "text": "Potentiometer" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text2",
+      "top": -163.2,
+      "left": 307.2,
+      "attrs": { "text": "LED" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text3",
+      "top": -124.8,
+      "left": 163.2,
+      "attrs": { "text": "Resistor (220Ω)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text4",
+      "top": 9.6,
+      "left": 192,
+      "attrs": { "text": "Push button" }
+    }
+  ],
+  "connections": [
+    [ "led1:A", "uno:9", "red", [ "v0" ] ],
+    [ "led1:C", "r1:2", "black", [ "v0" ] ],
+    [ "r1:1", "uno:GND.1", "black", [ "v0" ] ],
+    [ "pot1:GND", "uno:GND.2", "black", [ "v0" ] ],
+    [ "pot1:SIG", "uno:A0", "green", [ "v0" ] ],
+    [ "pot1:VCC", "uno:5V", "red", [ "v0" ] ],
+    [ "uno:8", "btn1:1.l", "green", [ "h0" ] ],
+    [ "btn1:2.l", "uno:GND.3", "green", [ "h-19.2", "v115.4", "h-240", "v-134.4" ] ]
+  ],
+  "dependencies": {}
+}
